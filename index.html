@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gandhi Fellowship Alumni Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">Gandhi Fellowship Alumni Dashboard</h1>
+                <p class="subtitle">Tracking the journey of social leaders</p>
+            </div>
+        </header>
+
+        <!-- Key Metrics Cards -->
+        <section class="metrics-container">
+            <div class="metric-card">
+                <div class="metric-icon">👥</div>
+                <div class="metric-content">
+                    <div class="metric-value">3,140</div>
+                    <div class="metric-label">Total Alumni</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">🎓</div>
+                <div class="metric-content">
+                    <div class="metric-value">15</div>
+                    <div class="metric-label">Total Batches</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">🚀</div>
+                <div class="metric-content">
+                    <div class="metric-value">2,035</div>
+                    <div class="metric-label">Active in Intrapreneurship</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">💡</div>
+                <div class="metric-content">
+                    <div class="metric-value">140</div>
+                    <div class="metric-label">Entrepreneurs</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="overview">Overview</button>
+            <button class="tab-btn" data-tab="career">Career Tracks</button>
+            <button class="tab-btn" data-tab="location">Geography</button>
+            <button class="tab-btn" data-tab="batch">Batches</button>
+            <button class="tab-btn" data-tab="organizations">Organizations</button>
+            <button class="tab-btn" data-tab="colleges">Colleges</button>
+        </nav>
+
+        <!-- Tab Content -->
+        <main class="main-content">
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="overview-tab">
+                <div class="chart-grid">
+                    <div class="chart-card">
+                        <h2 class="chart-title">Work Status Distribution</h2>
+                        <div class="chart-container">
+                            <canvas id="workStatusChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h2 class="chart-title">Alumni by Batch</h2>
+                        <div class="chart-container">
+                            <canvas id="batchOverviewChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card full-width">
+                        <h2 class="chart-title">Top Locations by Alumni Count</h2>
+                        <div class="chart-container">
+                            <canvas id="topLocationsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Career Tracks Tab -->
+            <div class="tab-content" id="career-tab">
+                <div class="chart-grid">
+                    <div class="chart-card large">
+                        <h2 class="chart-title">Career Tracks Distribution</h2>
+                        <div class="chart-container">
+                            <canvas id="careerPieChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="stats-card">
+                        <h2 class="chart-title">Career Statistics</h2>
+                        <div class="stats-list">
+                            <div class="stat-item">
+                                <span class="stat-label">Intrapreneurship</span>
+                                <span class="stat-value">2,035</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Entrepreneurship</span>
+                                <span class="stat-value">140</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Higher Studies</span>
+                                <span class="stat-value">90</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Consulting</span>
+                                <span class="stat-value">38</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Not Working Presently</span>
+                                <span class="stat-value">290</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Data Not Available</span>
+                                <span class="stat-value">547</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Tab -->
+            <div class="tab-content" id="location-tab">
+                <div class="chart-grid">
+                    <div class="chart-card full-width">
+                        <h2 class="chart-title">Current Location Distribution</h2>
+                        <div class="chart-container">
+                            <canvas id="locationBarChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card full-width">
+                        <h2 class="chart-title">Fellowship Deployment Locations</h2>
+                        <div class="chart-container">
+                            <canvas id="fellowshipLocationChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Batch Tab -->
+            <div class="tab-content" id="batch-tab">
+                <div class="chart-grid">
+                    <div class="chart-card full-width">
+                        <h2 class="chart-title">Alumni Growth by Batch</h2>
+                        <div class="chart-container">
+                            <canvas id="batchLineChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card full-width">
+                        <h2 class="chart-title">Batch-wise Distribution</h2>
+                        <div class="chart-container">
+                            <canvas id="batchBarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Organizations Tab -->
+            <div class="tab-content" id="organizations-tab">
+                <div class="chart-grid">
+                    <div class="chart-card full-width">
+                        <h2 class="chart-title">Top 10 Organizations by Alumni Count</h2>
+                        <div class="chart-container">
+                            <canvas id="organizationsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colleges Tab -->
+            <div class="tab-content" id="colleges-tab">
+                <div class="chart-grid">
+                    <div class="chart-card full-width">
+                        <h2 class="chart-title">Top 10 Colleges by Alumni Count</h2>
+                        <div class="chart-container">
+                            <canvas id="collegesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <style>
+        :root {
+            --primary-bg: #1a1a2e;
+            --secondary-bg: #16213e;
+            --card-bg: #0f3460;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --accent-cyan: #00FFFF;
+            --accent-magenta: #FF00FF;
+            --accent-pink: #FF006E;
+            --accent-purple: #7F00FF;
+            --accent-green: #00FF41;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        #app {
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--secondary-bg) 0%, var(--card-bg) 100%);
+            padding: 2rem;
+            border-bottom: 2px solid var(--accent-cyan);
+            box-shadow: 0 4px 20px rgba(0, 255, 255, 0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-magenta) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .metrics-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .metric-card {
+            background: var(--card-bg);
+            border: 2px solid var(--accent-cyan);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 255, 255, 0.1);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 0, 255, 0.3);
+            border-color: var(--accent-magenta);
+        }
+
+        .metric-icon {
+            font-size: 2.5rem;
+            filter: grayscale(0.3);
+        }
+
+        .metric-content {
+            flex: 1;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .nav-tabs {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border: 2px solid transparent;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--accent-cyan);
+            background: var(--secondary-bg);
+        }
+
+        .tab-btn.active {
+            background: var(--accent-cyan);
+            color: var(--primary-bg);
+            border-color: var(--accent-cyan);
+        }
+
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .chart-card {
+            background: var(--card-bg);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .chart-card:hover {
+            border-color: var(--accent-magenta);
+            box-shadow: 0 8px 25px rgba(255, 0, 255, 0.2);
+        }
+
+        .chart-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .chart-card.large {
+            grid-column: span 2;
+        }
+
+        .chart-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 350px;
+        }
+
+        .stats-card {
+            background: var(--card-bg);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .stats-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--secondary-bg);
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-cyan);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateX(5px);
+            border-left-color: var(--accent-magenta);
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 1.8rem;
+            }
+
+            .metrics-container {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-card.large {
+                grid-column: span 1;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <script src="app.js"></script>
+</body>
+</html>
